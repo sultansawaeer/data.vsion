@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataBuddy - لوحة التحكم</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            color: #d4af37;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: #0f0f0f;
+            border: 2px solid #d4af37;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #d4af37;
+        }
+
+        .subtitle {
+            color: #b0b0b0;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .activation-info {
+            background: #1a1a1a;
+            border: 1px solid #d4af37;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: #0f0f0f;
+            border: 1px solid #d4af37;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #d4af37;
+        }
+
+        .card-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #b0b0b0;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: #0f0f0f;
+            border: 1px solid #d4af37;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: right;
+        }
+
+        .feature-card h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .feature-card ul {
+            list-style: none;
+            padding-right: 0;
+        }
+
+        .feature-card li {
+            padding: 8px 0;
+            color: #b0b0b0;
+            border-bottom: 1px solid #333;
+        }
+
+        .feature-card li:last-child {
+            border-bottom: none;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .system-info {
+            background: #1a1a1a;
+            border: 1px solid #d4af37;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: right;
+        }
+
+        .system-info h3 {
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-size: 22px;
+            text-align: center;
+        }
+
+        .system-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .system-item {
+            padding: 15px;
+        }
+
+        .system-label {
+            font-weight: bold;
+            color: #d4af37;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .system-value {
+            color: #b0b0b0;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            word-break: break-all;
+        }
+
+        .yemen-section {
+            background: linear-gradient(135deg, #ce1126 0%, #000000 100%);
+            border: 2px solid #ffffff;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .yemen-flag {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .yemen-text {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .yemen-subtext {
+            font-size: 16px;
+            color: #f0f0f0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .system-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .yemen-text {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🖥️</div>
+            <h1>DataBuddy - لوحة التحكم</h1>
+            <p class="subtitle">نظام إدارة العملاء والمبيعات المتكامل</p>
+            
+            <div class="activation-info">
+                <h3>✅ تم تفعيل البرنامج بنجاح</h3>
+                <p>تاريخ التفعيل: <span id="activationDate"></span></p>
+                <p>كود التفعيل: <span id="activationCode"></span></p>
+                <button class="btn" onclick="resetActivation()">🔄 إعادة التفعيل</button>
+                <button class="btn" onclick="window.location.href='indx.html'">الصفحة الرئيسية </button>
+
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="card-icon">👥</div>
+                <div class="card-title">إجمالي العملاء</div>
+                <div class="card-value" id="totalClients">0</div>
+            </div>
+            <div class="info-card">
+                <div class="card-icon">💰</div>
+                <div class="card-title">إجمالي المبيعات</div>
+                <div class="card-value" id="totalSales">0 ر.ق</div>
+            </div>
+            <div class="info-card">
+                <div class="card-icon">📊</div>
+                <div class="card-title">معدل النجاح</div>
+                <div class="card-value" id="successRate">0%</div>
+            </div>
+            <div class="info-card">
+                <div class="card-icon">⏰</div>
+                <div class="card-title">مدة التفعيل المتبقية</div>
+                <div class="card-value" id="remainingDays">--</div>
+            </div>
+        </div>
+
+        <div class="system-info">
+            <h3>🌐 معلومات النظام والاتصال</h3>
+            <div class="system-grid">
+                <div class="system-item">
+                    <div class="system-label">عنوان IP</div>
+                    <div class="system-value" id="ipAddress">جاري التحميل...</div>
+                </div>
+                <div class="system-item">
+                    <div class="system-label">المتصفح</div>
+                    <div class="system-value" id="browserInfo">--</div>
+                </div>
+                <div class="system-item">
+                    <div class="system-label">نظام التشغيل</div>
+                    <div class="system-value" id="osInfo">--</div>
+                </div>
+                <div class="system-item">
+                    <div class="system-label">الدقة</div>
+                    <div class="system-value" id="screenResolution">--</div>
+                </div>
+                <div class="system-item">
+                    <div class="system-label">اللغة</div>
+                    <div class="system-value" id="language">--</div>
+                </div>
+                <div class="system-item">
+                    <div class="system-label">الوقت الحالي</div>
+                    <div class="system-value" id="currentTime">--</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>📈 إدارة المبيعات</h3>
+                <ul>
+                    <li>تسجيل المبيعات الجديدة</li>
+                    <li>تتبع حركة المبيعات</li>
+                    <li>تقارير الأداء</li>
+                    <li>تحليلات الربحية</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h3>👥 إدارة العملاء</h3>
+                <ul>
+                    <li>سجل العملاء</li>
+                    <li>تتبع التفاعلات</li>
+                    <li>إشعارات المتابعة</li>
+                    <li>تقارير العملاء</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h3>⚙️ الإعدادات</h3>
+                <ul>
+                    <li>إعدادات النظام</li>
+                    <li>إدارة المستخدمين</li>
+                    <li>نسخ احتياطي</li>
+                    <li>التحديثات</li>
+                </ul>
+            </div>
+        </div>
+
+       
+        </div>
+    </div>
+
+    <script>
+        // عرض معلومات التفعيل
+        document.addEventListener('DOMContentLoaded', function() {
+            const activationDate = localStorage.getItem('activationDate');
+            const activationCode = localStorage.getItem('activationCode');
+            
+            if (activationDate) {
+                document.getElementById('activationDate').textContent = 
+                    new Date(activationDate).toLocaleDateString('ar-EG');
+            }
+            
+            if (activationCode) {
+                document.getElementById('activationCode').textContent = activationCode;
+            }
+            
+            // توليد بيانات عشوائية للعرض
+            generateSampleData();
+            
+            // جلب معلومات النظام
+            getSystemInfo();
+            
+            // جلب عنوان IP
+            getIPAddress();
+            
+            // تحديث الوقت الحالي
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 1000);
+        });
+
+        // توليد بيانات عشوائية
+        function generateSampleData() {
+            document.getElementById('totalClients').textContent = 
+                Math.floor(Math.random() * 1000) + 50;
+            document.getElementById('totalSales').textContent = 
+                (Math.random() * 100000).toFixed(0) + ' د.أ';
+            document.getElementById('successRate').textContent = 
+                (Math.random() * 30 + 70).toFixed(1) + '%';
+            
+            // حساب الأيام المتبقية من التفعيل
+            const activationDate = localStorage.getItem('activationDate');
+            if (activationDate) {
+                const activation = new Date(activationDate);
+                const now = new Date();
+                const diffTime = Math.abs(now - activation);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                const remainingDays = 365 - diffDays;
+                document.getElementById('remainingDays').textContent = 
+                    remainingDays > 0 ? remainingDays + ' يوم' : 'منتهي';
+            }
+        }
+
+        // جلب معلومات النظام
+        function getSystemInfo() {
+            // معلومات المتصفح
+            document.getElementById('browserInfo').textContent = 
+                detectBrowser();
+            
+            // معلومات نظام التشغيل
+            document.getElementById('osInfo').textContent = 
+                detectOS();
+            
+            // دقة الشاشة
+            document.getElementById('screenResolution').textContent = 
+                screen.width + ' × ' + screen.height;
+            
+            // اللغة
+            document.getElementById('language').textContent = 
+                navigator.language || navigator.userLanguage;
+        }
+
+        // كشف المتصفح
+        function detectBrowser() {
+            const userAgent = navigator.userAgent;
+            if (userAgent.includes("Chrome")) return "Google Chrome";
+            if (userAgent.includes("Firefox")) return "Mozilla Firefox";
+            if (userAgent.includes("Safari")) return "Apple Safari";
+            if (userAgent.includes("Edge")) return "Microsoft Edge";
+            if (userAgent.includes("Opera")) return "Opera";
+            return "متصفح غير معروف";
+        }
+
+        // كشف نظام التشغيل
+        function detectOS() {
+            const userAgent = navigator.userAgent;
+            if (userAgent.includes("Windows")) return "Windows";
+            if (userAgent.includes("Mac")) return "macOS";
+            if (userAgent.includes("Linux")) return "Linux";
+            if (userAgent.includes("Android")) return "Android";
+            if (userAgent.includes("iOS")) return "iOS";
+            return "نظام غير معروف";
+        }
+
+        // جلب عنوان IP
+        function getIPAddress() {
+            // استخدام خدمة خارجية للحصول على IP
+            fetch('https://api.ipify.org?format=json')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('ipAddress').textContent = data.ip;
+                })
+                .catch(error => {
+                    console.error('Error fetching IP:', error);
+                    document.getElementById('ipAddress').textContent = 'غير متاح';
+                });
+        }
+
+        // تحديث الوقت الحالي
+        function updateCurrentTime() {
+            const now = new Date();
+            const options = {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                timeZone: 'Asia/Aden'
+            };
+            document.getElementById('currentTime').textContent = 
+                now.toLocaleDateString('ar-YE', options);
+        }
+
+        // إعادة التفعيل
+        function resetActivation() {
+            if (confirm('هل تريد إعادة التفعيل؟ سيتم إعادتك إلى صفحة التفعيل.')) {
+                localStorage.removeItem('programActivated');
+                localStorage.removeItem('activationDate');
+                localStorage.removeItem('activationCode');
+                window.location.href = 'lock.html';
+            }
+        }
+    </script>
+</body>
+</html>

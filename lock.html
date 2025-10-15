@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataBuddy - تفعيل البرنامج</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .activation-container {
+            background: #0f0f0f;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            border: 2px solid #d4af37;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #d4af37;
+        }
+
+        h1 {
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #b0b0b0;
+            margin-bottom: 30px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .code-container {
+            background: #1a1a1a;
+            border: 2px dashed #d4af37;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            direction: ltr;
+        }
+
+        .activation-code {
+            font-family: 'Courier New', monospace;
+            font-size: 24px;
+            font-weight: bold;
+            color: #d4af37;
+            letter-spacing: 2px;
+            word-break: break-all;
+        }
+
+        .instructions {
+            background: #1a1a1a;
+            border: 1px solid #d4af37;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: right;
+        }
+
+        .instructions h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .instructions ol {
+            text-align: right;
+            padding-right: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+            color: #b0b0b0;
+            line-height: 1.5;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            min-width: 150px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #000;
+        }
+
+        .btn-copy {
+            border-color: #28a745;
+            color: #28a745;
+        }
+
+        .btn-copy:hover {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: #000;
+        }
+
+        .btn-refresh {
+            border-color: #ffc107;
+            color: #ffc107;
+        }
+
+        .btn-refresh:hover {
+            background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+            color: #000;
+        }
+
+        .btn-continue {
+            border-color: #d4af37;
+            color: #d4af37;
+        }
+
+        .btn-continue:hover {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #000;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .status.success {
+            background: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+            border: 1px solid #28a745;
+        }
+
+        .status.error {
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            border: 1px solid #dc3545;
+        }
+
+        .contact-info {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #b0b0b0;
+            font-size: 14px;
+        }
+
+        .contact-info a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #333;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: center;
+            background: #1a1a1a;
+            color: #d4af37;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .activation-container {
+                padding: 30px 20px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="activation-container">
+        <div class="logo">🖥️</div>
+        <h1>DataBuddy - تفعيل البرنامج</h1>
+        <p class="subtitle">
+            مرحباً بك في نظام إدارة العملاء والمبيعات DataBuddy<br>
+            يرجى إرسال كود التفعيل التالي إلى المطور للحصول على كود التفعيل النهائي
+        </p>
+
+        <div class="code-container">
+            <div class="activation-code" id="activationCode">جارٍ إنشاء الكود...</div>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 خطوات التفعيل:</h3>
+            <ol>
+                <li>انسخ كود التفعيل أعلاه</li>
+                <li>أرسل الكود إلى المطور عبر الواتساب أو البريد الإلكتروني</li>
+                <li>سيرسل لك المطور كود التفعيل النهائي</li>
+                <li>أدخل كود التفعيل في الحقل المخصص</li>
+                <li>انقر على زر "تفعيل البرنامج"</li>
+            </ol>
+        </div>
+
+        <div class="input-group" style="margin: 20px 0;">
+            <input type="text" id="userCode" placeholder="أدخل كود التفعيل من المطور هنا">
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-copy" onclick="copyCode()">📋 نسخ الكود</button>
+            <button class="btn btn-refresh" onclick="generateNewCode()">🔄 تحديث الكود</button>
+            <button class="btn btn-continue" onclick="activateProgram()">🚀 تفعيل البرنامج</button>
+        </div>
+
+        <div id="statusMessage" class="status" style="display: none;"></div>
+
+        <div class="contact-info">
+            <p>للتواصل مع المطور:</p>
+            <p>📱 واتساب: <strong>0781606245</strong></p>
+            <p>📧 البريد الإلكتروني: <strong>yazedabukhadejah@icloud.com</strong></p>
+        </div>
+    </div>
+
+    <script>
+        // التحقق إذا كان البرنامج مفعل مسبقاً
+        window.addEventListener('load', function() {
+            if (localStorage.getItem('programActivated') === 'true') {
+                // إذا كان البرنامج مفعل مسبقاً، توجيه مباشر إلى الصفحة الرئيسية
+                window.location.href = 'indx.html';
+            }
+            
+            // توليد وعرض الكود
+            const code = generateActivationCode();
+            document.getElementById('activationCode').textContent = code;
+            localStorage.setItem('activationRequestCode', code);
+        });
+
+        // توليد كود تفعيل عشوائي
+        function generateActivationCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = '';
+            for (let i = 0; i < 25; i++) {
+                if (i > 0 && i % 5 === 0) code += '-';
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
+
+        // نسخ الكود إلى الحافظة
+        function copyCode() {
+            const code = document.getElementById('activationCode').textContent;
+            navigator.clipboard.writeText(code).then(function() {
+                showStatus('تم نسخ الكود إلى الحافظة بنجاح!', 'success');
+            }).catch(function() {
+                showStatus('فشل في نسخ الكود، يرجى المحاولة يدوياً', 'error');
+            });
+        }
+
+        // توليد كود جديد
+        function generateNewCode() {
+            const newCode = generateActivationCode();
+            document.getElementById('activationCode').textContent = newCode;
+            localStorage.setItem('activationRequestCode', newCode);
+            showStatus('تم إنشاء كود جديد بنجاح!', 'success');
+        }
+
+        // تفعيل البرنامج
+        function activateProgram() {
+            const userCode = document.getElementById('userCode').value.trim();
+            
+            if (!userCode) {
+                showStatus('يرجى إدخال كود التفعيل من المطور', 'error');
+                return;
+            }
+
+            // التحقق من صحة الكود
+            if (validateActivationCode(userCode)) {
+                showStatus('✅ تم تفعيل البرنامج بنجاح! جاري التوجيه...', 'success');
+                localStorage.setItem('programActivated', 'true');
+                localStorage.setItem('activationDate', new Date().toISOString());
+                localStorage.setItem('activationCode', userCode);
+                
+                // التوجيه إلى الصفحة الرئيسية بعد ثانيتين
+                setTimeout(() => {
+                    window.location.href = 'About.html';
+                }, 2000);
+            } else {
+                showStatus('❌ كود التفعيل غير صحيح، يرجى المحاولة مرة أخرى', 'error');
+            }
+        }
+
+        // التحقق من صحة كود التفعيل
+        function validateActivationCode(code) {
+            // الأكواد الصحيحة للاختبار
+            const validCodes = [
+                "DB-ACTIVATE-2024",
+                "GOLD-KEY-2024",
+                "DATA-BUDDY-PRO",
+                "ACTIVATION-SUCCESS",
+                "TEST-CODE-12345"
+            ];
+            
+            // التحقق من الأكواد الثابتة
+            if (validCodes.includes(code.toUpperCase())) {
+                return true;
+            }
+            
+            // التحقق من نمط الكود (يجب أن يبدأ بـ DB ويحتوي على 10 أحرف على الأقل)
+            if (code.startsWith("DB") && code.length >= 10) {
+                return true;
+            }
+            
+            return false;
+        }
+
+        // عرض رسائل الحالة
+        function showStatus(message, type) {
+            const statusElement = document.getElementById('statusMessage');
+            statusElement.textContent = message;
+            statusElement.className = `status ${type}`;
+            statusElement.style.display = 'block';
+            
+            setTimeout(() => {
+                statusElement.style.display = 'none';
+            }, 5000);
+        }
+
+        // السماح بالضغط على Enter لإدخال الكود
+        document.getElementById('userCode').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                activateProgram();
+            }
+        });
+    </script>
+</body>
+</html>
